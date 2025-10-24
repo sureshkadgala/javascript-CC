@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List</title>
+</head>
+<body>
+
+  <h2>📝 My To-Do List</h2>
+
+  <input type="text" id="taskInput" placeholder="Enter a task">
+  <button onclick="addTask()">Add Task</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const taskText = input.value.trim();
+
+      if (taskText === "") {
+        alert("Please enter a task.");
+        return;
+      }
+
+      // Create new list item
+      const li = document.createElement("li");
+      li.textContent = taskText;
+
+      // Add delete button
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "❌";
+      delBtn.style.marginLeft = "10px";
+      delBtn.onclick = function() {
+        li.remove(); // Remove the task when delete is clicked
+      };
+
+      // Append delete button to list item
+      li.appendChild(delBtn);
+
+      // Add the list item to the task list
+      document.getElementById("taskList").appendChild(li);
+
+      // Clear the input box
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>

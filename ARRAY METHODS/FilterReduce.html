@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //--------------------------------------FILTER
+
+      const myArray = [1, 2, 3, 4, 5];
+
+      const even = myArray.filter((element) => {
+        return element % 2 === 0;
+      });
+      console.log(even);
+
+      //-------------------------------------- REDUCE using for
+
+      const arrays = [1, 2, 3, 4, 5];
+
+      let total = 0;
+
+      for (let i = 0; i < arrays.length; i++) {
+        total = total + arrays[i];
+      }
+      console.log(total);
+
+      //-------------------------------------- REDUCE
+
+      const Array = [1, 2, 3, 4, 5];
+      const total1 = myArray.reduce((sum, element) => {
+        return sum + element;
+      }, 0);
+      console.log(total);
+    </script>
+  </body>
+</html>

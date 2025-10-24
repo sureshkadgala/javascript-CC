@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quote Generator</title>
+</head>
+<body>
+  <h2>Random Quote Generator</h2>
+  <button id="newQuoteBtn">New Quote</button>
+  <p id="quote"></p>
+
+  <script>
+    const quotes = [
+      "The best way to get started is to quit talking and begin doing.",
+      "Don't let yesterday take up too much of today.",
+      "It's not whether you get knocked down, it's whether you get up.",
+      "Failure will never overtake me if my determination to succeed is strong enough."
+    ];
+
+    const btn = document.getElementById("newQuoteBtn");
+    const quote = document.getElementById("quote");
+
+    btn.addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      quote.textContent = quotes[randomIndex];
+    });
+  </script>
+</body>
+</html>

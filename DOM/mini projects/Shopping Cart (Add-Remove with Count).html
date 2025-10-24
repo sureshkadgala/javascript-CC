@@ -1,0 +1,38 @@
+<h2>Shopping Cart</h2>
+<button onclick="addItem('Shirt')">Add Shirt</button>
+<button onclick="addItem('Shoes')">Add Shoes</button>
+<ul id="cart"></ul>
+
+<script>
+  let cart = {};
+
+  function addItem(item) {
+    cart[item] = (cart[item] || 0) + 1;
+    renderCart();
+  }
+
+  function removeItem(item) {
+    if (cart[item]) {
+      cart[item]--;
+      if (cart[item] === 0) delete cart[item];
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    let cartList = document.getElementById("cart");
+    cartList.innerHTML = "";
+
+    for (let item in cart) {
+      let li = document.createElement("li");
+      li.textContent = `${item} (x${cart[item]})`;
+
+      let delBtn = document.createElement("button");
+      delBtn.textContent = "Remove";
+      delBtn.onclick = () => removeItem(item);
+
+      li.appendChild(delBtn);
+      cartList.appendChild(li);
+    }
+  }
+</script>

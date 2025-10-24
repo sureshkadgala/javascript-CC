@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //-----------------------------------------FOR-Each using for loop
+
+      const myArray1 = [1, 2, 3, 4, 5];
+
+      for (let i = 0; i < myArray1.length; i++) {
+        console.log(myArray1[i]);
+      }
+
+      //----------------------------------------FOR-EACH (arrow function)
+
+      const myArray2 = [1, 2, 3, 4, 5];
+
+      myArray2.forEach((element, index) => {
+        console.log(index + ":" + element);
+
+        //console.log(i*5);
+      });
+
+      //--------------------------------------
+
+      const myArray3 = [1, 2, 3, 4, 5];
+      const multiple = [];
+
+      myArray3.forEach((element) => {
+        multiple.push(element * 10);
+      });
+
+      console.log(multiple);
+
+      //----------------------------------------MAP
+
+      const myArray4 = [1, 2, 3, 4, 5];
+      const newArray = myArray4.map((element) => {
+        return element * 10;
+      });
+      console.log(newArray);
+    </script>
+  </body>
+</html>

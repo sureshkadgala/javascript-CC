@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Grocery List</h2>
+    <ul id="groceryList">
+      <li onclick="toggleStrike(this)">Milk</li>
+      <li onclick="toggleStrike(this)">Bread</li>
+      <li onclick="toggleStrike(this)">Eggs</li>
+    </ul>
+
+    <script>
+      function toggleStrike(item) {
+        item.style.textDecoration =
+          item.style.textDecoration === "line-through"
+            ? "none"
+            : "line-through";
+      }
+    </script>
+  </body>
+</html>

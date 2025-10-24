@@ -1,0 +1,46 @@
+<html>
+<head>
+<title>TODO-List </title>
+</head>
+<body>
+	<p>Todo List</p>
+	<input class = "js-input" placeholder ="Todo name">
+	<button class = "js-btn"onclick = "myFunction()">Add</button>
+	<div class = "js-todos"></div>
+<script>
+
+const todoArray =['sathvika', 'suresh'];
+
+// STEP-2 (loops)
+   function displayTodo(){
+	let todoElements = ''; 
+
+   for(let i = 0; i < todoArray.length; i++){
+	const item = todoArray[i];
+	const html = `<p>${item}</p>`
+
+	todoElements = todoElements + html;
+
+	}
+	console.log(todoElements);
+
+	document.querySelector(".js-todos").innerHTML = todoElements;
+}
+// STEP-1 (Arrays)
+   function myFunction(){
+	const inputElement = document.querySelector(".js-input");
+
+	const inputValue = inputElement.value;
+
+	todoArray.push(inputValue);
+
+	console.log(todoArray);
+	 
+	displayTodo(); // Step 2 function -calling Because to should work on "onclick"
+	
+	// Clear the input box
+	inputElement.value ="";
+}
+</script>
+</body>
+</html>

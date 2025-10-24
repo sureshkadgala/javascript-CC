@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Hello</h2>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <script>
+      //
+      let h = document.querySelector("h2");
+      console.log(h.innerHTML);
+      //Append(Adding) text to the existing content
+      h.innerHTML = h.innerHTML + " i'm sureshkadagala"; // some content from body + script
+
+      // manipulating content with same id
+      boxes = document.querySelectorAll(".box");
+      console.log(boxes);
+      boxes[0].textContent = "1-suresh";
+      boxes[1].innerHTML = "2-surya";
+      boxes[2].innerHTML = "3-sanjay";
+
+      //creating element from script
+      let p = document.createElement("p");
+      p.textContent = "thi is paragraph tag created in script";
+
+      //Append paragraph to body
+      // let body = document.querySelector("body"); //  type - 1
+      // body.prepend(p);
+      //  OR
+      document.querySelector("body").prepend(p); //  type - 2
+
+      // Insert paragraph before .box1
+
+      // let div = document.querySelector(".box1"); //  type - 1
+      // div.before(p);
+      //   OR
+
+      //document.querySelector(".box1").before(p); //  type - 2
+    </script>
+  </body>
+</html>

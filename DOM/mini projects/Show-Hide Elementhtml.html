@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Show Hide</title>
+</head>
+<body>
+  <h2 id="text">I am visible</h2>
+  <button id="btn">Hide</button>
+
+  <script>
+    const text = document.getElementById("text");
+    const btn = document.getElementById("btn");
+    let visible = true;
+
+    btn.addEventListener("click", () => {
+      if (visible) {
+        text.style.display = "none";
+        btn.textContent = "Show";
+      } else {
+        text.style.display = "block";
+        btn.textContent = "Hide";
+      }
+      visible = !visible;
+    });
+  </script>
+</body>
+</html>

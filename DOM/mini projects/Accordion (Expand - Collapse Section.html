@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Accordion</title>
+    <style>
+      .content {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Accordion Example</h2>
+    <h3 class="title">Section 1</h3>
+    <p class="content">This is section 1 content.</p>
+    <h3 class="title">Section 2</h3>
+    <p class="content">This is section 2 content.</p>
+
+    <script>
+      const titles = document.querySelectorAll(".title");
+      titles.forEach((title) => {
+        title.addEventListener("click", () => {
+          const content = title.nextElementSibling;
+          content.style.display =
+            content.style.display === "block" ? "none" : "block";
+        });
+      });
+    </script>
+  </body>
+</html>

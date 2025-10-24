@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find User by ID</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+      h2 {
+        color: #333;
+      }
+      .container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        width: 350px;
+        text-align: center;
+      }
+      input {
+        padding: 10px;
+        width: 70%;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+      button {
+        padding: 10px 15px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+      .user-info {
+        margin-top: 20px;
+        text-align: left;
+      }
+      .user-info img {
+        width: 80px;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Find User by ID</h2>
+
+    <div class="container">
+      <input
+        type="number"
+        id="userIdInput"
+        placeholder="Enter User ID (e.g., 1)"
+      />
+      <br />
+      <button onclick="findUser()">Search User</button>
+
+      <div class="user-info" id="userInfo"></div>
+    </div>
+
+    <script>
+      async function findUser() {
+        const userId = document.getElementById("userIdInput").value;
+
+        // Reference to the div where we will display user info
+        const userInfoDiv = document.getElementById("userInfo");
+
+        // If no ID is entered, show a warning
+        if (!userId) {
+          userInfoDiv.innerHTML =
+            "<p style='color:red;'>⚠️ Please enter a user ID</p>";
+          return;
+        }
+
+        try {
+          // Fetch user details from API using the entered ID
+          const response = await fetch(`https://dummyjson.com/users/${userId}`);
+
+          // Check if the response is OK (status code 200-299)
+          if (!response.ok) {
+            throw new Error("User not found");
+          }
+
+          // Convert response into JSON
+          const user = await response.json();
+
+          // Display user information in HTML
+          userInfoDiv.innerHTML = `
+          <h3>${user.firstName} ${user.lastName}</h3>
+          <img src="${user.image}" alt="User Photo">
+          <p><b>Email:</b> ${user.email}</p>
+          <p><b>Age:</b> ${user.age}</p>
+          <p><b>Gender:</b> ${user.gender}</p>
+          <p><b>Phone:</b> ${user.phone}</p>
+        `;
+        } catch (error) {
+          // Handle errors (like wrong ID or network issue)
+          userInfoDiv.innerHTML = `<p style="color:red;">❌ ${error.message}</p>`;
+        }
+      }
+    </script>
+  </body>
+</html>

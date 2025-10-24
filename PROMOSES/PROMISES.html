@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Promises => Javascript object that handles Async operations in 3 states
+      //            1.Pending – The operation is still going on.
+      //            2.Fulfilled – The operation completed successfully (resolved).
+      //            3.Rejected – The operation failed (error).
+
+      //Syntax
+      //new promise ((resolve,reject)=>{
+      //        async task
+      //        resolve(result)->cif successful
+      //        reject(error)-> if failed})
+
+      //Methods :
+      //  .then()    -> success
+      //  .catch()   -> error
+      //  .finally() -> always runs (after then or catch)
+
+      //Example flow:
+      //prepareFood() => eatFood() => goToSchool()
+
+      //Function to prepare food
+      // Takes a callback as an argument to execute after food is prepared
+      function prepareFood() {
+        return new Promise((resolve, reject) => {
+          console.log("fetching data...");
+          setTimeout(() => {
+            let isFoodReady = true;
+
+            if (isFoodReady) {
+              resolve("food is prepared");
+            } else {
+              reject("failed to prepare food");
+            }
+          }, 3000);
+        });
+      }
+
+      function eatFood() {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            let isFoodEaten = true;
+
+            if (isFoodEaten) {
+              resolve("food is eaten");
+            } else {
+              reject("food is not eaten");
+            }
+          }, 2000);
+        });
+      }
+
+      function goToSchool() {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            let isGoToSchool = true;
+
+            if (isGoToSchool) {
+              resolve("went to school");
+            } else {
+              reject("today school is holiday");
+            }
+          }, 1500);
+        });
+      }
+
+      prepareFood()
+        .then((value) => {
+          console.log(value);
+          return eatFood();
+        })
+        .then((value) => {
+          console.log(value);
+          return goToSchool();
+        })
+        .then((value) => {
+          console.log(value);
+          console.log("all promises are resolved");
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .finally(() => {
+          console.log("all promises are resolved or rejected");
+        });
+    </script>
+  </body>
+</html>

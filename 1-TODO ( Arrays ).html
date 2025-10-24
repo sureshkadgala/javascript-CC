@@ -1,0 +1,26 @@
+<html>
+<head>
+<title>TODO List </title>
+</head>
+<body>
+	<p>Todo List</p>
+	<input class = "js-input" placeholder ="Todo name">
+	<button class = "js-btn"onclick = "myFunction()">Add</button>
+<script>
+
+const todoArray =[];
+
+function myFunction(){
+	const inputElement = document.querySelector(".js-input");
+
+	const inputValue = inputElement.value;
+
+	todoArray.push(inputValue);
+
+	console.log(todoArray);
+	
+	inputElement.value ="";
+}
+</script>
+</body>
+</html>

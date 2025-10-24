@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Traffic Light</title>
+  <style>
+    .light { width: 50px; height: 50px; border-radius: 50%; margin: 10px auto; background: gray; }
+    #red { background: gray; }
+    #yellow { background: gray; }
+    #green { background: gray; }
+  </style>
+</head>
+<body>
+  <h2>Traffic Light</h2>
+  <div id="red" class="light"></div>
+  <div id="yellow" class="light"></div>
+  <div id="green" class="light"></div>
+  <button id="start">Start</button>
+
+  <script>
+    const red = document.getElementById("red");
+    const yellow = document.getElementById("yellow");
+    const green = document.getElementById("green");
+    const btn = document.getElementById("start");
+
+    btn.addEventListener("click", () => {
+      red.style.background = "red";
+      setTimeout(() => {
+        red.style.background = "gray";
+        yellow.style.background = "yellow";
+      }, 2000);
+      setTimeout(() => {
+        yellow.style.background = "gray";
+        green.style.background = "green";
+      }, 4000);
+      setTimeout(() => {
+        green.style.background = "gray";
+      }, 6000);
+    });
+  </script>
+</body>
+</html>

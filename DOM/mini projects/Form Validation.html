@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation</title>
+</head>
+<body>
+  <h2>Simple Form</h2>
+  <input id="name" placeholder="Name"><br><br>
+  <input id="email" placeholder="Email"><br><br>
+  <button id="submit">Submit</button>
+  <p id="message"></p>
+
+  <script>
+    const name = document.getElementById("name");
+    const email = document.getElementById("email");
+    const btn = document.getElementById("submit");
+    const message = document.getElementById("message");
+
+    btn.addEventListener("click", () => {
+      if (name.value === "" || email.value === "") {
+        message.textContent = "Please fill all fields!";
+        message.style.color = "red";
+      } else {
+        message.textContent = "Form submitted ✅";
+        message.style.color = "green";
+      }
+    });
+  </script>
+</body>
+</html>

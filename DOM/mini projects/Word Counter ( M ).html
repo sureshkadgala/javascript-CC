@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Word Counter</title>
+</head>
+<body>
+  <h2>Word Counter</h2>
+  <textarea id="text" rows="5" cols="30"></textarea>
+  <p>Words: <span id="count">0</span></p>
+
+  <script>
+    const text = document.getElementById("text");
+    const count = document.getElementById("count");
+
+    text.addEventListener("input", () => {
+      const words = text.value.trim().split(/\s+/).filter(word => word !== "");
+      count.textContent = words.length;
+    });
+  </script>
+</body>
+</html>

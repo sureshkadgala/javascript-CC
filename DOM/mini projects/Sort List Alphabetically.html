@@ -1,0 +1,19 @@
+<h2>Sort List</h2>
+<ul id="fruitList">
+  <li>Banana</li>
+  <li>Apple</li>
+  <li>Mango</li>
+</ul>
+<button onclick="sortList()">Sort</button>
+
+<script>
+  function sortList() {
+    let list = document.getElementById("fruitList");
+    let items = Array.from(list.getElementsByTagName("li"));
+
+    items.sort((a, b) => a.textContent.localeCompare(b.textContent));
+
+    list.innerHTML = "";
+    items.forEach(item => list.appendChild(item));
+  }
+</script>

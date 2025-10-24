@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dictionary App</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; text-align: center; }
+    .card { max-width: 500px; margin: 40px auto; background: white; padding: 20px;
+            border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    input { padding: 8px; width: 70%; border-radius: 5px; border: 1px solid #ccc; }
+    button { padding: 8px 12px; margin-left: 5px; border: none; background: #007BFF; 
+             color: white; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    #result { margin-top: 20px; text-align: left; }
+    h3 { margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>📖 Dictionary App</h2>
+    <input type="text" id="wordInput" placeholder="Enter a word">
+    <button id="searchBtn">Search</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("searchBtn");
+    const resultDiv = document.getElementById("result");
+
+    btn.addEventListener("click", async () => {
+      const word = document.getElementById("wordInput").value.trim();
+      if (!word) {
+        resultDiv.innerHTML = "<p style='color:red;'>⚠️ Please enter a word</p>";
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
+        const data = await res.json();
+
+        if (data.title === "No Definitions Found") {
+          resultDiv.innerHTML = `<p style="color:red;">❌ No definition found for "${word}"</p>`;
+          return;
+        }
+
+        const definition = data[0].meanings[0].definitions[0].definition;
+        const partOfSpeech = data[0].meanings[0].partOfSpeech;
+        const phonetic = data[0].phonetics[0]?.text || "";
+
+        resultDiv.innerHTML = `
+          <h3>Word: ${data[0].word} ${phonetic}</h3>
+          <p><b>Part of Speech:</b> ${partOfSpeech}</p>
+          <p><b>Definition:</b> ${definition}</p>
+        `;
+      } catch (error) {
+        resultDiv.innerHTML = "<p style='color:red;'>⚠️ Error fetching definition</p>";
+      }
+    });
+  </script>
+</body>
+</html>

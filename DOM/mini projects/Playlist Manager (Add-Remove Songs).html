@@ -1,0 +1,24 @@
+<h2>Playlist Manager</h2>
+<input type="text" id="songInput" placeholder="Add song">
+<button onclick="addSong()">Add</button>
+<ul id="playlist"></ul>
+
+<script>
+  function addSong() {
+    let input = document.getElementById("songInput");
+    let song = input.value.trim();
+    if (song === "") return;
+
+    let li = document.createElement("li");
+    li.textContent = song;
+
+    let delBtn = document.createElement("button");
+    delBtn.textContent = "❌";
+    delBtn.onclick = () => li.remove();
+
+    li.appendChild(delBtn);
+    document.getElementById("playlist").appendChild(li);
+
+    input.value = "";
+  }
+</script>

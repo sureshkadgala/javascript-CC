@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Dynamic Dropdown</h2>
+    <select id="myDropdown">
+      <option>Apple</option>
+      <option>Mango</option>
+    </select>
+
+    <input type="text" id="optionInput" placeholder="Add new option" />
+    <button id="btn" onclick="addOption()">Add</button>
+
+    <script>
+      let btn = document.querySelector("#btn");
+      btn.addEventListener("click", () => {
+        let input = document.getElementById("optionInput");
+        let option = document.createElement("option");
+        option.textContent = input.value;
+        document.getElementById("myDropdown").add(option);
+        input.value = "";
+      });
+    </script>
+  </body>
+</html>

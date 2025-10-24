@@ -1,0 +1,131 @@
+<html>
+<body>
+<p id = "demo1"></p>
+<p id = "demo2"></p>
+<p id = "demo3"></p>
+<p id = "demo4"></p>
+<script>
+function myFunction(name , age){
+ 	document.getElementById("demo1").innerHTML ="happy birthday "+ name;
+	document.getElementById("demo2").innerHTML ="your age is "+ age;	
+}
+myFunction("suresh", 22);
+
+
+/////////////////////////////////////////////////////
+
+function myAdd(x,y){
+	let result = x + y;
+	//console.log(result);
+	document.getElementById("demo3").innerHTML =" your addition : "+ result;
+}
+myAdd(3,3);
+
+
+////////////////////////////////////////////////////
+
+
+function mySub(x,y){
+	let result = x - y;
+	return result;
+}
+ let answer = mySub(3,10);
+	//console.log(answer);
+	document.getElementById("demo4").innerHTML =" your sub : "+ answer;
+
+
+////////////////////////////////////////////////////
+
+
+function myMutiplication(x,y){
+	return x * y;
+}
+console.log(myMutiplication( 2,2));
+console.log(myMutiplication( 9,2));
+console.log(myMutiplication( 2,6));
+console.log(myMutiplication( 8,2));
+
+
+//////////////////////////////////--------------FUNCTION -INSIDE IF ELSE
+
+
+function myEven(number){
+
+	if(number % 2 === 0 ){
+	return true;
+	}
+	else{
+	return false;
+	}
+
+}
+console.log(myEven(10));
+
+
+/////////////////////////////////////-----------FUNCTION -INSIDE TERNARY OPERATOR WITH RETURN
+
+
+function even(number){
+
+	return number % 2 === 0 ? true : false ;
+
+}
+console.log(even(10));
+
+
+///////////////////////////////////////----------FUNCTION -INSIDE IF ELSE
+
+
+function validEmail(email){
+
+	if(email.includes("@")){
+	return true;
+	}
+	else{
+	return false;
+	}
+}
+console.log(validEmail("suresh@123"));
+console.log(validEmail("suresh123.com"));
+
+
+/////////////////////////////////////////----------FUNCTION -INSIDE  TERNARY OPERATOR
+
+
+function isValidEmail(email){
+
+	return email.includes(".com") ? true : false ;	
+}
+console.log(isValidEmail("suresh123"));
+ 
+///////////////////////////////////////------------TERNARY OPERATOR
+
+
+let num  = 18;
+	ans = ( num < 20 ) ? true : false ;
+	console.log(ans);
+
+////////////////////////////////////////---------IF ELSE
+
+let age = 18;
+	if(age < 20){
+		console.log(true);
+	}
+	else{
+		console.log(false);
+	}
+
+//////////////////////////////////////////---------
+
+function isValidEmail(email){
+
+	return email.includes("@") ? true : false ;	
+}
+console.log(isValidEmail("suresh123"));
+console.log(isValidEmail("suresh123.com"));
+
+
+
+</script>
+</body>
+</html>

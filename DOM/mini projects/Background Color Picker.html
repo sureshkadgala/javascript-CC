@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Color Picker</title>
+  </head>
+  <body>
+    <h2>Background Color Picker</h2>
+    <input type="color" id="colorPicker" />
+    <p>hello</p>
+    <script>
+      let p = document.querySelector("p");
+      const picker = document.getElementById("colorPicker");
+      picker.addEventListener("input", () => {
+        document.body.style.backgroundColor = picker.value;
+      });
+    </script>
+  </body>
+</html>

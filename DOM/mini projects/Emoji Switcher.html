@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Emoji Switcher</title>
+</head>
+<body>
+  <h2 id="emoji">😀</h2>
+  <button id="btn">Next Emoji</button>
+
+  <script>
+    const emoji = document.getElementById("emoji");
+    const btn = document.getElementById("btn");
+    const emojis = ["😀", "😂", "😍", "😎", "🤔", "😴"];
+    let index = 0;
+
+    btn.addEventListener("click", () => {
+      index = (index + 1) % emojis.length;
+      emoji.textContent = emojis[index];
+    });
+  </script>
+</body>
+</html>

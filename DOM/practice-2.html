@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dom practice-2</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="box" name="JSdiv">This id div</div>
+    <p class="para">This is paragraph</p>
+    <h1 id="h1111">This is H1</h1>
+    <h2 id="h222" name="suresh">This is H2</h2>
+    <h3 id="h333">Thi is H3</h3>
+    <h4 class="h444">This is H4</h4>
+    <h5 class="h555">This is H5</h5>
+    <script>
+      //getAttribute - attributeName
+
+      //   //Example-1
+      //   let div_variable = document.querySelector("div"); // ("div") targeting- tagName
+      //   console.log(div_variable);
+
+      //   let id_variable = div_variable.getAttribute("id"); // ("id") - attributeName
+      //   console.log(id_variable);// consoling - attribute_value
+
+      //   let name_variable = div_variable.getAttribute("name"); //("name") - attributeName
+      //   console.log(name_variable);// consoling - attribute_value
+
+      //   //Example -2
+      //   let para_variable = document.querySelector("p"); //("p") targeting- tagName
+      //   console.log(para_variable);
+
+      //   let class_variable = para_variable.getAttribute("class"); //("class") - attributeName
+      //   console.log(class_variable);// consoling - attribute_value
+
+      //   //Example -3
+      //   let h1 = document.querySelector("h1"); //("h1")- tagName
+      //   console.log(h1);
+
+      //   let h1_attribute = h1.getAttribute("id"); //("id")-attributeName
+      //   console.log(h1_attribute);// consoling - attribute_value
+
+      //Example -4
+      // let h = document.querySelector("h2"); //targeting -tagName
+      // console.log(h);
+
+      // let a = h.getAttribute("id"); //("id") attributeName
+      // console.log(a); // consoling - attribute_value
+
+      //   let x = h.getAttribute("name");
+      //   console.log(x); // consoling - attribute_value
+      //
+
+      //setAttribute - to change attribute value
+
+      //   let para = document.querySelector("p"); //targeting -tagName
+      //   console.log(para.setAttribute("class", "newClass")); //changing - attributeName(check in Element)
+
+      //   connecting css and html in js -1
+      //   <link rel="stylesheet" href="style.css" />
+      let h3 = document.querySelector("h3"); // targeting - #id
+      h3.classList.add("sandeep"); // connecting css
+
+      // styling in js -2
+      let h4 = document.querySelector(".h444"); // targeting - .class
+      h4.style.color = "red";
+      h4.style.backgroundColor = "lightBlue";
+      h4.style.padding = "15px";
+
+      // styling -3
+      let h5 = document.querySelector("h5");
+      console.log(h5);
+      // write it in console
+      // h5.getAttribute("class"); //attribute - name
+      // ("h555");// attribute - value
+      // h5.setAttribute("class", "suresh"); // attribute - Name & Value
+      undefined;
+    </script>
+  </body>
+</html>

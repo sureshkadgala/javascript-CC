@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Click Counter</h2>
+    <p>Count: <span id="count">0</span></p>
+    <button id="btn">Click Me</button>
+
+    <script>
+      let count = 0;
+      const btn = document.getElementById("btn");
+      const counter = document.getElementById("count");
+
+      btn.addEventListener("click", () => {
+        count++;
+        counter.textContent = count;
+      });
+    </script>
+  </body>
+</html>

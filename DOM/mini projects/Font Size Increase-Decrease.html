@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Font Size</title>
+</head>
+<body>
+  <h2 id="text">Resize Me!</h2>
+  <button id="inc">Increase</button>
+  <button id="dec">Decrease</button>
+
+  <script>
+    const text = document.getElementById("text");
+    let size = 20;
+    document.getElementById("inc").addEventListener("click", () => {
+      size += 2;
+      text.style.fontSize = size + "px";
+    });
+    document.getElementById("dec").addEventListener("click", () => {
+      size -= 2;
+      text.style.fontSize = size + "px";
+    });
+  </script>
+</body>
+</html>

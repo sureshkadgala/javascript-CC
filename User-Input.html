@@ -1,0 +1,26 @@
+<html>
+<body>
+<label id = "mylabel"> enter here</label>
+<input type = "text" id = "myinput">
+<button id = "mybtn" >submit</button>
+<script>
+
+/*
+let name;
+name = window.prompt("enter your name");
+console.log(name);
+/////////////////////////////////////// */
+
+let username;
+
+const btn = document.getElementById("mybtn");
+
+btn.onclick = function(){
+	username = document.getElementById("myinput").value;
+
+	document.getElementById("mylabel").innerHTML =`hello ${username}`; 
+
+	}
+</script>
+</body>
+</html>

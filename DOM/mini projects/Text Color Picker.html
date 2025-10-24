@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text Color Picker</title>
+</head>
+<body>
+  <h2 id="text">Change My Color!</h2>
+  <input type="color" id="picker">
+
+  <script>
+    const text = document.getElementById("text");
+    const picker = document.getElementById("picker");
+    picker.addEventListener("input", () => {
+      text.style.color = picker.value;
+    });
+  </script>
+</body>
+</html>

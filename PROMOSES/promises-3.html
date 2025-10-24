@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function prepareFood() {
+        return new Promise((resolve, reject) => {
+          console.log("Fetching data......");
+          let foodIsReady = true;
+
+          setTimeout(() => {
+            if (foodIsReady) {
+              resolve("food is prepared");
+            } else {
+              reject("food is not prepared");
+            }
+          }, 3000);
+        });
+      }
+
+      function foodEaten() {
+        return new Promise((resolve, reject) => {
+          let isFoodEaten = false;
+
+          setTimeout(() => {
+            if (isFoodEaten) {
+              resolve("food is eaten");
+            } else {
+              reject("food is not eaten");
+            }
+          }, 2000);
+        });
+      }
+
+      function goToSchool() {
+        return new Promise((resolve, reject) => {
+          let isWentToSchool = true;
+
+          setTimeout(() => {
+            if (isWentToSchool) {
+              resolve("went to school");
+            } else {
+              reject("today is holiday");
+            }
+          }, 1500);
+        });
+      }
+
+      prepareFood()
+        .then((data) => {
+          console.log(data);
+          return foodEaten();
+        })
+        .then((data) => {
+          console.log(data);
+          return goToSchool();
+        })
+        .then((data) => {
+          console.log(data);
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .finally(() => {
+          console.log("all promises are resolved or rejected");
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="box1"></div>
+    <div class="suri"></div>
+    <div class="suri"></div>
+    <div class="suri"></div>
+    <script>
+      // how to get HTML elements in javascript
+
+      // let box1 = document.getElementById("box1");
+      // let divs = document.getElementsByClassName("box");
+      // let box = document.querySelector("div");//tagname
+      let box1 = document.querySelector("#box1"); //id
+      // let box1 = document.querySelector(".box"); // classname
+
+      // console.log(box1);
+      // console.log(divs);
+      // console.log(box);
+      // console.log(box1);
+
+      // changing text and inner html in javascript
+
+      // innerHTML = print along with tags
+      // innerText = prints only inner text
+      // textContent = prints text content & the hidden text content  in console
+      // let content = box1.textContent;
+      // console.log(content);
+      box1.innerHTML = "<p>this is para </p>";
+      // changing styles in javascript
+      box1.style.backgroundColor = "lightblue";
+      box1.style.color = "red";
+      box1.style.fontSize = "2rem";
+
+      // create 3 divs with common name and access them & add some unique text to each of them?
+
+      let boxes = document.querySelectorAll(".suri");
+
+      boxes[0].textContent = "html";
+      boxes[1].textContent = "css";
+      boxes[2].textContent = "javascript";
+
+      // selecting each item in arr using foreach method
+      // forEach is a built-in array method in JavaScript that executes a provided function once for each element in an array, in order.
+
+      boxes.forEach((box) => {
+        box.textContent = "same content";
+      });
+
+      let arr = ["sandeep", "suresh", "ravi"];
+      arr[0] = 1; //accessing first item in arr
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Synchronous = Code runs line by line (sequentially).
+      //        executes immediately, one after another
+      //        Each task must finish before the next one starts.
+      //        If one task takes time, everything else is blocked until it’s done.
+      //        blocking → one thing at a time, in order.
+      //EX -1
+      //   let a = 3;
+      //   let b = 2;
+      //   let result = a + b;
+      //   console.log(result);
+
+      //   //EX -2
+      //   console.log("Step 1");
+      //   console.log("Step 2");
+      //   console.log("Step 3");
+
+      // Asynchronous = Code can start a task and then move on without waiting.
+      //                lets time-consuming tasks run in the background.
+      //                The result of that task is handled later (using callbacks, promises, or async/await).
+      //                Common for tasks like API calls, setTimeout, file operations.
+      //                non-blocking → start something, continue with other code, handle result later.
+
+      //   console.log("step-1 ");
+      //   setTimeout(() => {
+      //     console.log("step-2");
+      //   }, 3000);
+      //   console.log("step-3");
+
+      //Example flow:
+      //prepareFood() => eatFood() => goToSchool()
+
+      //Function to prepare food
+      // Takes a callback as an argument to execute after food is prepared
+      function prepareFood(next) {
+        setTimeout(() => {
+          console.log("food is prepared");
+          next(); //call the next step after preparation
+        }, 3000); // 3 seconds delay
+      }
+
+      //Also takes a callback to execute after eating
+      function eatFood(next) {
+        setTimeout(() => {
+          console.log("food is eaten");
+          next();
+        }, 2000);
+      }
+
+      //No callback needed since this is the last step
+      function goToSchool() {
+        setTimeout(() => {
+          console.log("went to school");
+        }, 1500);
+      }
+
+      //Executes starts here
+      //Step 1: Prepare food //Nested callbacks (callback inside callback)
+      prepareFood(() => {
+        //Step 2: After food is prepared, eat it
+        eatFood(() => {
+          //Step 3: After food is eaten, go to school
+          goToSchool();
+        });
+      });
+    </script>
+  </body>
+</html>

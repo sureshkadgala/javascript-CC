@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Countdown</title>
+  </head>
+  <body>
+    <h2>Countdown Timer</h2>
+    <h1 id="count">10</h1>
+    <button onclick="myFunction()">click</button>
+
+    <script>
+      function myFunction() {
+        let count = 10;
+        const display = document.getElementById("count");
+        const timer = setInterval(() => {
+          count--;
+          display.textContent = count;
+          if (count === 0) {
+            clearInterval(timer);
+            display.textContent = "Time's up!";
+          }
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>

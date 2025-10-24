@@ -1,0 +1,28 @@
+<html>
+<head>
+<title>DOM project</title>
+</head>
+<body>
+	<p>Youtube Suscribe Button</p>
+
+	<button onclick = "myFunction()" class="js-btn">
+		Subscribe
+	</button>
+
+	<script>
+
+	function myFunction(){
+
+	const buttonElement = document.querySelector('.js-btn');
+		
+	if(buttonElement.textContent === "Subscribe"){
+		buttonElement.textContent ="Subscribed"
+	}else{
+		buttonElement.textContent = "Subscribe"
+	}
+
+	}
+	</script>
+
+</body>
+</html>
